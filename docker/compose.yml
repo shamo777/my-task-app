@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: taskapp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: taskapp
+      POSTGRES_USER: taskuser
+      POSTGRES_PASSWORD: taskpass
+      TZ: Asia/Tokyo
+    ports:
+      - "5432:5432"
+    volumes:
+      - taskapp-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  taskapp-postgres-data:
